@@ -10,7 +10,7 @@
     var btn = document.getElementById('theme');
     function label() {
       var dark = root.getAttribute('data-theme') === 'dark';
-      btn.textContent = dark ? '亮色' : '暗色';
+      btn.textContent = dark ? 'Light' : 'Dark';
       btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     }
     label();
