@@ -21,6 +21,37 @@
       label();
     });
 
+    // Cursor spotlight on cards
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var card = e.target.closest ? e.target.closest('.card') : null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+
+    // Typewriter line on Home
+    var typed = document.getElementById('typed');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typed && !still) {
+      var words = ['a Unity roguelike', 'weapon, enemy and map systems', 'Java desktop apps', 'web basics and databases'];
+      var w = 0, c = words[0].length, del = true;
+      function tick() {
+        var word = words[w], wait = del ? 35 : 70;
+        if (del) {
+          c--;
+          if (c <= 0) { del = false; w = (w + 1) % words.length; wait = 300; }
+        } else {
+          c++;
+          if (c >= words[w].length) { del = true; wait = 1700; }
+        }
+        typed.textContent = words[w].slice(0, Math.max(c, 0));
+        setTimeout(tick, wait);
+      }
+      setTimeout(tick, 1700);
+    }
+
     var items = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
       for (var i = 0; i < items.length; i++) items[i].classList.add('in');
