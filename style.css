@@ -55,6 +55,8 @@ h3{margin:.2em 0 .4em;transition:color .4s}
 .panel .bar i:nth-child(2){background:var(--accent2)}
 .panel .bar i:nth-child(3){background:var(--line)}
 .panel .bar span{margin-left:auto}
+.panel .shot{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;margin:-14px 0 14px;border-bottom:1px solid var(--line)}
+[data-theme=dark] .panel .shot{border-bottom-color:var(--accent)}
 .panel .cmd{margin:0 0 .5em;padding:0 20px;color:var(--muted)}
 .panel .cmd b{color:var(--accent)}
 .panel dl{margin:0;padding:0 20px}
