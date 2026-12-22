@@ -40,6 +40,20 @@
       t.finished.then(function () { root.classList.remove('vt'); }, function () { root.classList.remove('vt'); });
     });
 
+    // Project filter chips
+    var chips = document.querySelectorAll('.chip');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var f = chip.getAttribute('data-filter');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        document.querySelectorAll('[data-cat]').forEach(function (card) {
+          var show = f === 'all' || card.getAttribute('data-cat') === f;
+          card.hidden = !show;
+          if (show) { card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
+        });
+      });
+    });
+
     // Cursor spotlight on cards
     document.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
