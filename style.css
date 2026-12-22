@@ -90,6 +90,17 @@ h3{margin:.2em 0 .4em;transition:color .4s}
 .lk{color:var(--accent);font-weight:700;word-break:break-all}
 .foot{text-align:center;color:var(--muted);font-family:var(--mono);padding:24px 20px 40px;font-size:.9rem}
 .foot::before{content:"";display:block;width:48px;height:3px;border-radius:3px;margin:0 auto 18px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.timeline{list-style:none;margin:0;padding:0 0 0 36px;position:relative;counter-reset:c}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--accent2));opacity:.5}
+.tl{position:relative;margin-bottom:24px}
+.tl .dot{position:absolute;left:-31px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);transition:background-color .4s,border-color .4s}
+.tl:first-child .dot{background:var(--accent)}
+.tl.in .card:hover{transform:translateY(-6px)}
+[data-theme=dark] .tl.in .card:hover{box-shadow:0 0 20px -4px var(--accent)}
+.edu{display:flex;gap:16px;align-items:flex-start}
+.badge{flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:700 .95rem var(--mono);color:#fff;background:var(--accent);transition:background-color .4s,color .4s,border-color .4s}
+[data-theme=dark] .badge{background:none;border:1px solid var(--accent);color:var(--accent)}
+.when{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-old(root){z-index:1}
 ::view-transition-new(root){z-index:2}
