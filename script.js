@@ -13,12 +13,31 @@
       btn.textContent = dark ? 'Light' : 'Dark';
       btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     }
-    label();
-    btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    function apply(next) {
       root.setAttribute('data-theme', next);
       try { localStorage.setItem(KEY, next); } catch (e) {}
       label();
+    }
+    label();
+
+    // Theme switch: a circle grows from the button, showing the new theme inside
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || still) { apply(next); return; }
+      var r = btn.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var start = Math.max(r.width, r.height) / 2;
+      var end = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      root.classList.add('vt');
+      var t = document.startViewTransition(function () { apply(next); });
+      t.ready.then(function () {
+        root.animate(
+          { clipPath: ['circle(' + start + 'px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 750, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      });
+      t.finished.then(function () { root.classList.remove('vt'); }, function () { root.classList.remove('vt'); });
     });
 
     // Cursor spotlight on cards
@@ -30,27 +49,6 @@
       card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       card.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
-
-    // Typewriter line on Home
-    var typed = document.getElementById('typed');
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (typed && !still) {
-      var words = ['a Unity roguelike', 'weapon, enemy and map systems', 'Java desktop apps', 'web basics and databases'];
-      var w = 0, c = words[0].length, del = true;
-      function tick() {
-        var word = words[w], wait = del ? 35 : 70;
-        if (del) {
-          c--;
-          if (c <= 0) { del = false; w = (w + 1) % words.length; wait = 300; }
-        } else {
-          c++;
-          if (c >= words[w].length) { del = true; wait = 1700; }
-        }
-        typed.textContent = words[w].slice(0, Math.max(c, 0));
-        setTimeout(tick, wait);
-      }
-      setTimeout(tick, 1700);
-    }
 
     var items = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
