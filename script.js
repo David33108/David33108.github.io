@@ -5,6 +5,7 @@
     saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   root.setAttribute('data-theme', saved);
+  root.classList.add('js');
 
   document.addEventListener('DOMContentLoaded', function () {
     var btn = document.getElementById('theme');
@@ -19,6 +20,26 @@
       label();
     }
     label();
+
+    // Mobile menu button (added here so the HTML files stay unchanged)
+    var bar = document.querySelector('.nav');
+    var inner = document.querySelector('.nav nav');
+    if (bar && inner) {
+      var menu = document.createElement('button');
+      menu.type = 'button';
+      menu.className = 'menu';
+      menu.setAttribute('aria-label', 'Menu');
+      menu.setAttribute('aria-expanded', 'false');
+      menu.innerHTML = '<span></span><span></span><span></span>';
+      inner.appendChild(menu);
+      var setMenu = function (open) {
+        bar.classList.toggle('open', open);
+        menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      menu.addEventListener('click', function () { setMenu(!bar.classList.contains('open')); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+      inner.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a.l')) setMenu(false); });
+    }
 
     // Theme switch: a circle grows from the button, showing the new theme inside
     btn.addEventListener('click', function () {
