@@ -132,6 +132,29 @@ h3{margin:.2em 0 .4em;transition:color .4s}
 .pts{list-style:none;margin:0;padding:0}
 .pts li{position:relative;padding-left:20px;margin:0 0 .35em}
 .pts li::before{content:"▸";position:absolute;left:0;color:var(--accent);transition:color .4s}
+h2.sect{font-size:1.7rem;margin:56px 0 20px;transition:color .4s}
+[data-theme=dark] h2.sect{color:var(--accent)}
+.grid .badge{margin-bottom:12px}
+.tabs{display:flex;gap:4px;margin:0 0 24px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font:inherit;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 16px;color:var(--muted);cursor:pointer;transition:color .3s,border-color .3s}
+.tab:hover{color:var(--text)}
+.tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.tabpanel[hidden]{display:none}
+.card.box::before{content:none}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px 32px}
+.sk{display:flex;align-items:center;gap:14px}
+.sk-body{flex:1;min-width:0}
+.sk-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.sk-name{font-weight:700}
+.lvl{font-family:var(--mono);font-size:.78rem;color:var(--accent);white-space:nowrap;transition:color .4s}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;transition:background-color .4s}
+.bar i{display:block;height:100%;width:var(--w);border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform-origin:left}
+.tabpanel:not([hidden]) .bar i{animation:fill 1s cubic-bezier(.2,.7,.2,1) .25s both}
+@keyframes fill{from{transform:scaleX(0)}}
+.logo-tile.sm{width:44px;height:44px;border-radius:10px;padding:7px}
+.logo-tile.txt{font:700 .72rem var(--mono);color:#222;padding:0}
+.ic{display:block;width:100%;height:100%}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-old(root){z-index:1}
 ::view-transition-new(root){z-index:2}

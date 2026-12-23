@@ -61,6 +61,25 @@
       t.finished.then(function () { root.classList.remove('vt'); }, function () { root.classList.remove('vt'); });
     });
 
+    // Skill tabs
+    var tabs = document.querySelectorAll('.tab');
+    function showTab(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { showTab(t); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        n.focus(); showTab(n);
+      });
+    });
+
     // Project filter chips
     var chips = document.querySelectorAll('.chip');
     chips.forEach(function (chip) {
