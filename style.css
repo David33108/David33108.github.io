@@ -187,3 +187,16 @@ html.js .nav:not(.open) a.l{display:none}
 .card.feature{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
 .feature img{width:100%;height:auto;border-radius:10px}
 @media(max-width:720px){.about-me,.card.feature{grid-template-columns:1fr}.about-photo{min-height:0;aspect-ratio:4/5}}
+
+.card.ach{padding:0}
+.card.ach::before{content:none}
+.ach .shot{display:block;aspect-ratio:4/3;background:var(--line)}
+.ach .shot img{display:block;width:100%;height:100%;object-fit:contain}
+.ach .shot.none{display:grid;place-items:center;font:700 2rem var(--mono);color:var(--accent)}
+.ach .txt{padding:18px 24px}
+.ach h3{padding-right:0}
+.rank{position:absolute;top:12px;left:12px;padding:6px 14px;border-radius:999px;font:700 1rem var(--mono);box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+.r1{background:#facc15;color:#111}
+.r2{background:#d1d5db;color:#111}
+.r5{background:#334155;color:#fff}
+.rk{background:#166534;color:#fff}
