@@ -124,4 +124,4 @@
   });
 })();
 
-document.querySelectorAll('.thumbs button').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.card'),a=c.querySelector('.shot'),m=a.querySelector('img');a.href=m.src=b.dataset.src;m.alt=b.dataset.alt;b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
+document.addEventListener('click',function(e){var b=e.target.closest('.thumbs button');if(!b)return;var c=b.closest('.card'),a=c.querySelector('.shot'),m=a.querySelector('img');a.href=m.src=b.dataset.src;m.alt=b.dataset.alt;b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})});
