@@ -200,3 +200,7 @@ html.js .nav:not(.open) a.l{display:none}
 .r2{background:#d1d5db;color:#111}
 .r5{background:#334155;color:#fff}
 .rk{background:#166534;color:#fff}
+.thumbs{display:flex;gap:8px;padding:10px 24px 0}
+.thumbs button{position:relative;z-index:1;width:56px;height:42px;padding:0;border:2px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;background:none}
+.thumbs button[aria-pressed=true]{border-color:var(--accent)}
+.thumbs img{width:100%;height:100%;object-fit:cover}

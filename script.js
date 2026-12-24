@@ -123,3 +123,5 @@
     items.forEach(function (el) { io.observe(el); });
   });
 })();
+
+document.querySelectorAll('.thumbs button').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.card'),a=c.querySelector('.shot'),m=a.querySelector('img');a.href=m.src=b.dataset.src;m.alt=b.dataset.alt;b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
