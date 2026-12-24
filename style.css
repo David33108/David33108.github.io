@@ -204,3 +204,10 @@ html.js .nav:not(.open) a.l{display:none}
 .thumbs button{position:relative;z-index:1;width:56px;height:42px;padding:0;border:2px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;background:none}
 .thumbs button[aria-pressed=true]{border-color:var(--accent)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
+.si{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.soft .row{display:grid;grid-template-columns:22px 180px 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.soft .row:last-child{border-bottom:0}
+.soft h3,.soft p{margin:0;padding:0}
+.tag.int{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;font-size:1rem}
+.tag.int .si{stroke:currentColor}
+@media(max-width:600px){.soft .row{grid-template-columns:22px 1fr;row-gap:4px}.soft .row p{grid-column:2}}
